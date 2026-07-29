@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A bilingual academic website for Dr. Lin Yu." />
+    <title>Lin Yu · Academic Website</title>
+    <style>
+      :root { --ink:#17232f; --muted:#60707d; --paper:#f7f5f0; --white:#fffefa; --line:#dedbd4; --blue:#075a7b; --orange:#cb5b30; --serif: Georgia, 'Times New Roman', 'Noto Serif SC', serif; --sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.6; }
+      a { color:inherit; text-decoration:none; }
+      .shell { max-width:1160px; margin:0 auto; padding:0 34px; }
+      .topbar { display:flex; align-items:center; justify-content:space-between; min-height:76px; border-bottom:1px solid var(--line); }
+      .wordmark { font-size:16px; font-weight:700; letter-spacing:.02em; }
+      .wordmark span { color:var(--orange); }
+      nav { display:flex; gap:21px; align-items:center; font-size:13px; color:var(--muted); }
+      nav a:hover { color:var(--blue); }
+      .language { border:1px solid var(--ink); background:transparent; color:var(--ink); padding:6px 10px; font:700 11px var(--sans); letter-spacing:.08em; cursor:pointer; }
+      .language:hover { background:var(--ink); color:var(--white); }
+      .hero { display:grid; grid-template-columns:1.45fr .7fr; gap:70px; align-items:end; padding:91px 0 74px; }
+      .eyebrow, .kicker { color:var(--orange); font-size:11px; letter-spacing:.15em; text-transform:uppercase; font-weight:800; }
+      h1 { margin:15px 0 22px; font:500 clamp(48px,7vw,87px)/.97 var(--serif); letter-spacing:-.06em; }
+      h1 em { color:var(--blue); font-style:italic; }
+      .lead { max-width:620px; font:400 20px/1.55 var(--serif); color:#394855; }
+      .intro-links { display:flex; flex-wrap:wrap; gap:12px 25px; margin-top:29px; color:var(--blue); font-size:14px; font-weight:650; }
+      .intro-links a::after { content:' ↗'; }
+      .identity { border-left:1px solid var(--line); padding:8px 0 0 30px; }
+      .portrait { width:150px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; color:var(--white); background:linear-gradient(135deg,#064f6d 0 52%,#d4683e 52%); font:italic 56px var(--serif); margin-bottom:25px; }
+      .identity p { margin:0 0 12px; font-size:14px; color:var(--muted); }
+      .identity b { color:var(--ink); }
+      section { padding:83px 0; border-top:1px solid var(--line); }
+      .section-head { display:grid; grid-template-columns:220px 1fr; gap:30px; margin-bottom:40px; }
+      h2 { margin:0; font:500 35px/1.05 var(--serif); letter-spacing:-.035em; }
+      .section-note { margin:0; max-width:540px; color:var(--muted); font-size:15px; }
+      .research-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+      .research-card { background:var(--white); min-height:250px; padding:27px; border:1px solid transparent; display:flex; flex-direction:column; justify-content:space-between; transition:transform .2s,border-color .2s; }
+      .research-card:hover { transform:translateY(-4px); border-color:var(--blue); }
+      .card-number { color:var(--orange); font:700 12px var(--sans); }
+      .research-card h3 { margin:17px 0 10px; font:500 25px/1.08 var(--serif); letter-spacing:-.025em; }
+      .research-card p { margin:0; color:var(--muted); font-size:14px; }
+      .card-arrow { color:var(--blue); font-size:22px; font-weight:400; }
+      .pub-list { border-top:1px solid var(--line); }
+      .publication { display:grid; grid-template-columns:80px 1.6fr .85fr 90px; gap:20px; padding:25px 0; border-bottom:1px solid var(--line); align-items:start; }
+      .year { color:var(--orange); font-weight:800; font-size:13px; padding-top:3px; }
+      .pub-title { font:500 22px/1.25 var(--serif); letter-spacing:-.02em; }
+      .pub-meta { color:var(--muted); font-size:13px; }
+      .tag { display:inline-block; border:1px solid var(--line); padding:4px 8px; color:var(--blue); font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:800; }
+      .pub-link { color:var(--blue); text-align:right; font-size:13px; font-weight:700; }
+      .pub-link::after { content:' ↗'; }
+      .featured { background:var(--ink); color:var(--white); padding:57px; display:grid; grid-template-columns:1fr 1.2fr; gap:65px; }
+      .featured .kicker { color:#f5a271; }
+      .featured h2 { margin-top:14px; font-size:43px; }
+      .featured-content { border-left:1px solid #47616e; padding-left:31px; }
+      .featured-content p { margin:0 0 25px; color:#d4dee2; font:400 18px/1.6 var(--serif); }
+      .button { display:inline-block; background:#f6f3ec; color:var(--ink); padding:11px 16px; font-size:12px; font-weight:800; }
+      .button:hover { background:#f5a271; }
+      .timeline { display:grid; grid-template-columns:1fr 1fr; gap:42px; }
+      .timeline h3 { margin:0 0 17px; font-size:12px; letter-spacing:.13em; text-transform:uppercase; color:var(--orange); }
+      .timeline-item { display:grid; grid-template-columns:85px 1fr; gap:18px; padding:15px 0; border-top:1px solid var(--line); font-size:14px; }
+      .timeline-item span { color:var(--muted); font-weight:650; }
+      .timeline-item b { display:block; font-weight:700; }
+      .timeline-item p { margin:3px 0 0; color:var(--muted); font-size:13px; }
+      footer { display:flex; justify-content:space-between; gap:30px; padding:35px 0 46px; color:var(--muted); font-size:12px; }
+      footer a { color:var(--blue); font-weight:750; }
+      [data-en] { display:none; }
+      body.en [data-zh] { display:none; }
+      body.en [data-en] { display:inline; }
+      body.en .block[data-en] { display:block; }
+      @media (max-width:780px) { .shell{padding:0 20px}.topbar{min-height:62px}nav a{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:58px 0}.identity{border-left:0;border-top:1px solid var(--line);padding:25px 0 0}.section-head,.featured{grid-template-columns:1fr;gap:22px}.research-grid,.timeline{grid-template-columns:1fr}.publication{grid-template-columns:55px 1fr;gap:8px 14px}.pub-meta{grid-column:2}.pub-link{grid-column:2;text-align:left}.featured{padding:34px 26px}.featured-content{border-left:0;border-top:1px solid #47616e;padding:24px 0 0}footer{display:block}footer p{margin:8px 0} }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="wordmark" href="#top">LIN <span>YU</span></a>
+        <nav>
+          <a href="#research"><span data-zh>研究</span><span data-en>Research</span></a>
+          <a href="#publications"><span data-zh>论文</span><span data-en>Publications</span></a>
+          <a href="#teaching"><span data-zh>教学与经历</span><span data-en>Teaching &amp; CV</span></a>
+          <a href="#contact"><span data-zh>联系</span><span data-en>Contact</span></a>
+          <button class="language" type="button" onclick="toggleLanguage()">中文 / EN</button>
+        </nav>
+      </header>
+
+      <section class="hero" id="top">
+        <div>
+          <div class="eyebrow"><span data-zh>个人学术主页 · 经济学</span><span data-en>Academic website · Economics</span></div>
+          <h1><span data-zh>用证据理解<br /><em>变化的世界。</em></span><span data-en>Evidence for a<br /><em>changing world.</em></span></h1>
+          <p class="lead"><span data-zh>我关注技术、劳动力与公共政策如何共同塑造经济机会与社会流动。</span><span data-en>I study how technology, labor, and public policy jointly shape economic opportunity and social mobility.</span></p>
+          <div class="intro-links"><a href="#publications"><span data-zh>浏览论文</span><span data-en>Selected work</span></a><a href="#contact"><span data-zh>联系合作</span><span data-en>Get in touch</span></a></div>
+        </div>
+        <aside class="identity">
+          <div class="portrait" aria-label="Lin Yu monogram">LY</div>
+          <p><b><span data-zh>林宇 · 博士</span><span data-en>Lin Yu, Ph.D.</span></b></p>
+          <p><span data-zh>经济学助理教授<br />东海大学社会科学学院</span><span data-en>Assistant Professor of Economics<br />East Bay University</span></p>
+          <p><a href="mailto:lin.yu@example.edu">lin.yu@example.edu</a></p>
+        </aside>
+      </section>
+
+      <section id="research">
+        <div class="section-head"><h2><span data-zh>研究方向</span><span data-en>Research</span></h2><p class="section-note"><span data-zh>我的研究以微观数据和准实验设计为基础，连接劳动经济学、发展经济学与创新研究。</span><span data-en>My work uses microdata and quasi-experimental designs to connect labor, development, and innovation economics.</span></p></div>
+        <div class="research-grid">
+          <article class="research-card"><div><div class="card-number">01</div><h3><span data-zh>技术变革与就业</span><span data-en>Technology &amp; Work</span></h3><p><span data-zh>自动化、人工智能与企业组织如何改变工作任务、工资和职业流动。</span><span data-en>How automation, AI, and firm organization reshape tasks, wages, and occupational mobility.</span></p></div><div class="card-arrow">↗</div></article>
+          <article class="research-card"><div><div class="card-number">02</div><h3><span data-zh>社会保障与流动性</span><span data-en>Policy & Mobility</span></h3><p><span data-zh>社会保障制度如何影响家庭风险承担、教育投资和长期经济机会。</span><span data-en>How social insurance shapes household risk-taking, education, and long-run opportunity.</span></p></div><div class="card-arrow">↗</div></article>
+          <article class="research-card"><div><div class="card-number">03</div><h3><span data-zh>企业创新与增长</span><span data-en>Firms & Growth</span></h3><p><span data-zh>研究市场环境、产业网络与管理实践在企业创新中的作用。</span><span data-en>Studying market conditions, production networks, and management in firm innovation.</span></p></div><div class="card-arrow">↗</div></article>
+        </div>
+      </section>
+
+      <section id="publications">
+        <div class="section-head"><h2><span data-zh>论文选编</span><span data-en>Selected Publications</span></h2><p class="section-note"><span data-zh>完整论文目录、预印本与复制材料可在 Google Scholar 和个人资料库中获取。</span><span data-en>For the complete list, preprints, and replication materials, see Google Scholar and my archive.</span></p></div>
+        <div class="pub-list">
+          <article class="publication"><div class="year">2025</div><div><div class="pub-title"><span data-zh>算法冲击、任务重组与工资不平等</span><span data-en>Algorithmic Shocks, Task Reorganization, and Wage Inequality</span></div><div class="pub-meta"><span data-zh>与 Mei Chen、Daniel Ortiz 合著 · Journal of Labor Economics · 即将发表</span><span data-en>with Mei Chen and Daniel Ortiz · Journal of Labor Economics · Forthcoming</span></div></div><div><span class="tag"><span data-zh>已发表</span><span data-en>Published</span></span></div><a class="pub-link" href="#">PDF</a></article>
+          <article class="publication"><div class="year">2024</div><div><div class="pub-title"><span data-zh>失业保险与创业：来自分阶段改革的证据</span><span data-en>Unemployment Insurance and Entrepreneurship: Evidence from Staggered Reforms</span></div><div class="pub-meta"><span data-zh>Review of Economics and Statistics, 106(4), 891–907</span><span data-en>Review of Economics and Statistics, 106(4), 891–907</span></div></div><div><span class="tag"><span data-zh>已发表</span><span data-en>Published</span></span></div><a class="pub-link" href="#">PDF</a></article>
+          <article class="publication"><div class="year">2024</div><div><div class="pub-title"><span data-zh>供应链中的知识扩散与绿色创新</span><span data-en>Knowledge Diffusion and Green Innovation in Supply Chains</span></div><div class="pub-meta"><span data-zh>与 A. Rahman 合著 · Working paper</span><span data-en>with A. Rahman · Working paper</span></div></div><div><span class="tag"><span data-zh>工作论文</span><span data-en>Working paper</span></span></div><a class="pub-link" href="#"><span data-zh>摘要</span><span data-en>Abstract</span></a></article>
+        </div>
+      </section>
+
+      <section>
+        <div class="featured"><div><div class="kicker"><span data-zh>当前项目</span><span data-en>Current project</span></div><h2><span data-zh>人工智能进入职场之后，谁获得了新的机会？</span><span data-en>Who gains new opportunities when AI enters the workplace?</span></h2></div><div class="featured-content"><p><span data-zh>一个结合招聘文本、企业调查与行政记录的研究项目，考察生成式人工智能的采用如何影响技能需求、培训选择与青年劳动者的职业起点。</span><span data-en>A project combining job postings, firm surveys, and administrative records to examine how generative AI adoption affects skill demand, training choices, and young workers' career starts.</span></p><a class="button" href="#contact"><span data-zh>交流这个项目 →</span><span data-en>Discuss this project →</span></a></div></div>
+      </section>
+
+      <section id="teaching">
+        <div class="section-head"><h2><span data-zh>教学与经历</span><span data-en>Teaching &amp; CV</span></h2><p class="section-note"><span data-zh>我重视把严谨的实证工具与现实世界的问题连接起来。</span><span data-en>I enjoy connecting rigorous empirical tools with questions that matter beyond the classroom.</span></p></div>
+        <div class="timeline"><div><h3><span data-zh>教学</span><span data-en>Teaching</span></h3><div class="timeline-item"><span>2025 —</span><div><b><span data-zh>劳动经济学</span><span data-en>Labor Economics</span></b><p><span data-zh>本科高年级 · 东海大学</span><span data-en>Undergraduate elective · East Bay University</span></p></div></div><div class="timeline-item"><span>2024 —</span><div><b><span data-zh>因果推断与政策评估</span><span data-en>Causal Inference & Policy Evaluation</span></b><p><span data-zh>研究生课程 · 东海大学</span><span data-en>Graduate course · East Bay University</span></p></div></div></div><div><h3><span data-zh>学术经历</span><span data-en>Academic path</span></h3><div class="timeline-item"><span>2023 —</span><div><b><span data-zh>东海大学，助理教授</span><span data-en>East Bay University, Assistant Professor</span></b><p><span data-zh>社会科学学院</span><span data-en>School of Social Sciences</span></p></div></div><div class="timeline-item"><span>2017 — 2023</span><div><b><span data-zh>北方大学，经济学博士</span><span data-en>Northbridge University, Ph.D. in Economics</span></b><p><span data-zh>论文：技术、制度与劳动市场</span><span data-en>Dissertation: Technology, Institutions, and Labor Markets</span></p></div></div></div></div>
+      </section>
+
+      <footer id="contact"><p>© 2026 Lin Yu · <span data-zh>此网站为示例内容，可自由替换。</span><span data-en>This is a demo website. Replace freely with your own content.</span></p><p><a href="mailto:lin.yu@example.edu">Email</a> &nbsp;·&nbsp; <a href="#">Google Scholar</a> &nbsp;·&nbsp; <a href="#">ORCID</a> &nbsp;·&nbsp; <a href="#">GitHub</a></p></footer>
+    </main>
+    <script>
+      function toggleLanguage() {
+        document.body.classList.toggle('en');
+        document.documentElement.lang = document.body.classList.contains('en') ? 'en' : 'zh-CN';
+      }
+    </script>
+  </body>
+</html>
